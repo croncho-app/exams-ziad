@@ -220,7 +220,8 @@ function render(seat){
   }).sort((a,b) => a.start - b.start);
 
   $('shown-seat').textContent = seat;
-  $('count').textContent = rows.length + ' امتحان';
+  const n = rows.length;
+  $('count').textContent = n === 1 ? 'امتحان واحد' : (n === 2 ? 'امتحانين' : n + ' امتحانات');
 
   const now = new Date();
   const upcoming = rows.filter(r => r.start >= now);
