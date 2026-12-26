@@ -101,6 +101,7 @@
   .body .time{margin:0;font-size:.92rem;font-weight:700;color:var(--ok)}
   .body .place{margin:4px 0 0;font-size:.92rem}
   .body .place b{font-weight:800}
+  .body .note{margin:6px 0 0;font-size:.76rem;color:var(--muted);line-height:1.5}
   .body .wave{display:inline-block;margin-top:6px;font-size:.72rem;font-weight:700;
     color:#92400e;background:#fef3c7;border-radius:999px;padding:2px 8px}
   .empty{padding:18px;text-align:center;color:var(--muted);font-size:.92rem}
@@ -253,6 +254,7 @@ function render(seat){
         '<p class="time">' + timeRange(r.ex, r.c.wave) + '</p>' +
         '<p class="place">📍 <b>' + r.c.name + '</b></p>' +
         (r.c.wave === 2 ? '<span class="wave">الموجة الثانية</span>' : '') +
+        (r.ex.name === 'مشروع التخرج' ? '<p class="note">الوقت حسب ورقة اللجان — راجع الكلية لو الجدول عندك مختلف.</p>' : '') +
       '</div>' +
     '</li>';
   }).join('');
